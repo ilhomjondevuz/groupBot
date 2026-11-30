@@ -1,7 +1,9 @@
 from aiogram.filters import BaseFilter
 from aiogram.types import CallbackQuery
 
+from data import config
 
-class GroupCallbackFilter(BaseFilter):
+
+class AdminCallbackQueryFilter(BaseFilter):
     async def __call__(self, callback: CallbackQuery) -> bool:
-        return callback.message.chat.type in ("group", "supergroup")
+        return callback.from_user.id in config.ADMINS
