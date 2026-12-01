@@ -1,8 +1,10 @@
-# Telegram Group Management Bot
+# 🤖 Telegram Group Management Bot
 
-Aiogram 3 yordamida Python dasturlash tilida yaratilgan Telegram guruhlarini boshqarish boti.
+**Telegram Group Management Bot** — Python va Aiogram 3 yordamida yaratilgan Telegram guruhlarini boshqarish boti.
 
-Bot administratorlarga guruh a'zolarini boshqarish, ularning yozish huquqlarini cheklash va guruh ma'lumotlarini o'zgartirish imkonini beradi.
+Bot administratorlarga guruh a'zolarini boshqarish, yozish huquqlarini cheklash, foydalanuvchilarni ban qilish va guruh ma'lumotlarini o'zgartirish imkonini beradi.
+
+---
 
 ## ✨ Imkoniyatlari
 
@@ -14,7 +16,9 @@ Bot administratorlarga guruh a'zolarini boshqarish, ularning yozish huquqlarini 
 - Guruh nomini o'zgartirish.
 - Guruh tavsifini o'zgartirish.
 - `/`, `!`, `#` prefikslari orqali komandalarni yuborish.
-- Faqat guruh administratorlari uchun mo'ljallangan boshqaruv komandalaridan foydalanish.
+- Boshqaruv komandalaridan faqat guruh administratorlari foydalanishi.
+
+---
 
 ## 🛠 Texnologiyalar
 
@@ -23,6 +27,8 @@ Bot administratorlarga guruh a'zolarini boshqarish, ularning yozish huquqlarini 
 - Telegram Bot API
 - Docker
 - Docker Compose
+
+---
 
 ## 📁 Loyiha tuzilishi
 
@@ -44,93 +50,177 @@ groupBot/
 └── README.md
 ```
 
-## ⚙️ O'rnatish
+---
 
-### 1. Repository'ni yuklab olish
+# ⚙️ O'rnatish va ishga tushirish
+
+Loyihani ikki xil usulda ishga tushirish mumkin:
+
+1. Python virtual environment orqali.
+2. Docker orqali.
+
+## 1. Repository'ni yuklab olish
+
+Terminalni oching va quyidagi komandalarni bajaring:
 
 ```bash
 git clone YOUR_REPOSITORY_URL
+```
+
+Loyiha papkasiga o'ting:
+
+```bash
 cd groupBot
 ```
 
-### 2. Virtual environment yaratish
+## 2. Virtual environment yaratish
+
+Python virtual muhitini yarating:
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
+```
+
+Virtual muhitni faollashtiring:
+
+```bash
 source .venv/bin/activate
 ```
 
-### 3. Kutubxonalarni o'rnatish
+Faollashgandan keyin terminal boshida `(.venv)` yozuvi paydo bo'ladi.
+
+## 3. Kerakli kutubxonalarni o'rnatish
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Environment variables sozlash
+Bu komanda loyihaga kerakli barcha Python kutubxonalarini o'rnatadi.
 
-`.env.example` faylidan `.env` faylini yarating:
+## 4. Environment variables sozlash
+
+Bot ishlashi uchun `.env` faylini yaratish kerak.
+
+Avval `.env.example` faylidan nusxa oling:
 
 ```bash
 cp .env.example .env
 ```
 
-`.env` faylini ochib, kerakli qiymatlarni kiriting:
+Endi `.env` faylini oching:
+
+```bash
+nano .env
+```
+
+Fayl ichidagi qiymatlarni o'zingizning ma'lumotlaringiz bilan to'ldiring:
 
 ```env
+# Telegram Bot Configuration
 BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN
-ADMINS=85
+
+# Admin Configuration
+ADMINS=YOUR_TELEGRAM_ID
+
+# Server Configuration
 ip=localhost
+
+# Channel Configuration
 CHANNELS=
 ```
 
-**O'zgaruvchilar:**
+### Environment variables izohi
 
 | O'zgaruvchi | Vazifasi |
 |---|---|
-| `BOT_TOKEN` | Telegram bot tokeni |
+| `BOT_TOKEN` | BotFather orqali olingan Telegram bot tokeni |
 | `ADMINS` | Bot administratorlarining Telegram ID'lari |
-| `ip` | Loyiha uchun IP yoki host qiymati |
+| `ip` | Server IP manzili yoki hostname |
 | `CHANNELS` | Kanal ID'lari |
 
-Bir nechta administrator yoki kanal ID'si kerak bo'lsa, ularni vergul bilan ajrating.
+**Eslatma:**
+- `BOT_TOKEN` qiymatini Telegram'dagi `@BotFather` orqali olishingiz mumkin.
+- `ADMINS` qiymatiga o'zingizning Telegram ID'ingizni yozing.
+- Bir nechta administrator ID'si bo'lsa, vergul bilan ajrating.
+- `CHANNELS` uchun ham bir nechta ID'ni vergul bilan ajratish mumkin.
+- Agar kanallar ishlatilmasa, qiymatni bo'sh qoldiring.
 
-### 5. Botni ishga tushirish
+Faylni saqlash uchun `Ctrl + O`, `Enter`, so'ng `Ctrl + X` tugmalarini bosing.
+
+## 5. Botni ishga tushirish
+
+Barcha sozlamalar tayyor bo'lgach:
 
 ```bash
 python app.py
 ```
 
-## 🐳 Docker orqali ishga tushirish
+Agar xatolik bo'lmasa, bot ishga tushadi.
 
-Docker va Docker Compose o'rnatilgan bo'lishi kerak.
+---
 
-### Image yaratish va botni ishga tushirish
+# 🐳 Docker orqali ishga tushirish
+
+Docker orqali ishga tushirish uchun kompyuteringizda Docker va Docker Compose o'rnatilgan bo'lishi kerak.
+
+`.env` fayli yuqoridagi tartibda yaratilgan va sozlangan bo'lishi kerak.
+
+## 1. Docker image yaratish va botni ishga tushirish
 
 ```bash
 docker compose up -d --build
 ```
 
-### Loglarni ko'rish
+Ushbu komanda:
+
+- `Dockerfile` asosida image yaratadi.
+- Kerakli kutubxonalarni o'rnatadi.
+- Container yaratadi.
+- Botni background rejimida ishga tushiradi.
+
+## 2. Container holatini tekshirish
+
+```bash
+docker compose ps
+```
+
+## 3. Bot loglarini ko'rish
 
 ```bash
 docker compose logs -f
 ```
 
-### Botni to'xtatish
+Loglarni kuzatishni to'xtatish uchun `Ctrl + C` bosing. Bu container'ni to'xtatmaydi.
 
-```bash
-docker compose down
-```
-
-### Botni qayta ishga tushirish
+## 4. Botni qayta ishga tushirish
 
 ```bash
 docker compose restart
 ```
 
-## 🤖 Bot komandalaridan foydalanish
+## 5. Botni to'xtatish
 
-Komandalarni yuborish uchun guruhdagi tegishli xabarga reply qilish kerak.
+```bash
+docker compose stop
+```
+
+## 6. Container va network'larni o'chirish
+
+```bash
+docker compose down
+```
+
+## 7. Yangi o'zgarishlardan keyin qayta build qilish
+
+```bash
+docker compose up -d --build
+```
+
+---
+
+# 🤖 Bot komandalaridan foydalanish
+
+Komandalarni ishlatish uchun guruhdagi tegishli foydalanuvchi xabariga reply qilish kerak.
 
 | Komanda | Vazifasi |
 |---|---|
@@ -146,9 +236,9 @@ Komandalarni yuborish uchun guruhdagi tegishli xabarga reply qilish kerak.
 
 Komandalarni uch xil prefiks bilan yuborish mumkin:
 
-- `/` — masalan, `/ban`
-- `!` — masalan, `!ban`
-- `#` — masalan, `#ban`
+- `/` — `/ban`
+- `!` — `!ban`
+- `#` — `#ban`
 
 Masalan:
 
@@ -158,22 +248,32 @@ Masalan:
 #ro 10 Spam
 ```
 
-## 🔐 Bot uchun kerakli ruxsatlar
+---
 
-Botni guruhga administrator qilib qo'shing va quyidagi huquqlarni bering:
+# 🔐 Bot uchun kerakli ruxsatlar
 
-- Delete messages — xabarlarni o'chirish.
-- Restrict members — foydalanuvchilarni cheklash.
-- Ban users — foydalanuvchilarni ban qilish.
-- Change group info — guruh ma'lumotlarini o'zgartirish.
+Botni Telegram guruhiga administrator qilib qo'shing va quyidagi huquqlarni bering:
+
+| Ruxsat | Vazifasi |
+|---|---|
+| Delete messages | Xabarlarni o'chirish |
+| Restrict members | Foydalanuvchilarni cheklash |
+| Ban users | Foydalanuvchilarni ban qilish |
+| Change group info | Guruh ma'lumotlarini o'zgartirish |
 
 **Eslatma:** Foydalanuvchilarni cheklash va ban qilish uchun guruh supergroup formatida bo'lishi kerak.
 
-## 🔒 Xavfsizlik
+---
+
+# 🔒 Xavfsizlik
 
 - `.env` faylini GitHub'ga yuklamang.
 - `BOT_TOKEN` qiymatini hech kimga oshkor qilmang.
 - `.env.example` faylida haqiqiy token yoki maxfiy ma'lumotlarni saqlamang.
+- Virtual environment va vaqtinchalik fayllarni repository'ga qo'shmang.
+- `.gitignore` va `.dockerignore` fayllaridan foydalaning.
+
+---
 
 ## 👨‍💻 Muallif
 
