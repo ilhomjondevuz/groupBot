@@ -70,8 +70,6 @@ async def readOnlyHandler(
             until_date=until_date
         )
 
-        await reply.delete()
-
     except TelegramBadRequest as e:
         await message.reply(f"Telegram xatoligi: {e.message}")
         return
@@ -116,3 +114,16 @@ async def banUserHandler(message: types.Message):
     sourceMessage = await message.answer("Xabar 5 sekond'da o'chadi!")
     await asyncio.sleep(5)
     await sourceMessage.delete()
+
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('unban', prefix='!#/'))
+async def unbanUserHandler(message: types.Message):
+    reply = message.reply_to_message
+    if not reply:
+        await message.reply(f"Xabar reply qilinmadi!")
+        return
+    member = reply.from_user
+    if not member:
+        await message.reply(f"Foydalanuvchi olinmadi!")
+        return
+    await message.chat.unban(member.id)
+    await message.answer(f"Endi ushbu {member.mention_html()} foydalanuvchi guruhga qo'shilishi mumkin!")
