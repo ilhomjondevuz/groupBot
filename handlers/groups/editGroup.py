@@ -8,12 +8,12 @@ from filters.groupsFilter import GroupFilter
 from loader import dp, bot
 
 
-@dp.message(GroupFilter(), GroupAdminFilter(), Command('set_photo', prefix="#/"))
-async def setPhoto(message: types.Message):
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('update_photo', prefix="#/"))
+async def updatePhoto(message: types.Message):
     sourceMessage = message.reply_to_message
 
     if not sourceMessage or not sourceMessage.photo:
-        await message.answer("Rasmga reply qilib /set_photo yoki #set_photo yuboring!")
+        await message.answer("Rasmga reply qilib /update_photo yoki #update_photo yuboring!")
         return
 
     photo = sourceMessage.photo[-1]
@@ -31,11 +31,20 @@ async def setPhoto(message: types.Message):
 
     await message.answer("Guruh rasmi yangilandi!")
 
-@dp.message(GroupFilter(), GroupAdminFilter(), Command('set_title', prefix="#/"))
-async def setTitle(message: types.Message):
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('update_title', prefix="#/"))
+async def updateTitle(message: types.Message):
     sourceMessage = message.reply_to_message
     if not sourceMessage:
         await message.reply(f"Guruh nomiga reply qiling")
         return
     title = sourceMessage.text
     await bot.set_chat_title(message.chat.id, title)
+
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('set_description', prefix='#/'))
+async def updateDescription(message: types.Message):
+    sourceMessage = message.reply_to_message
+    if not sourceMessage:
+        await message.reply(f"Guruh descruption'ga reply qiling")
+        return
+    description = sourceMessage.text
+    await bot.set_chat_description(message.chat.id, description)
