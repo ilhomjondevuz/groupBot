@@ -8,7 +8,7 @@ from filters.groupsFilter import GroupFilter
 from loader import dp, bot
 
 
-@dp.message(GroupFilter(), GroupAdminFilter(), Command('update_photo', prefix="#/"))
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('update_photo', prefix="#/!"))
 async def updatePhoto(message: types.Message):
     sourceMessage = message.reply_to_message
 
@@ -31,7 +31,7 @@ async def updatePhoto(message: types.Message):
 
     await message.answer("Guruh rasmi yangilandi!")
 
-@dp.message(GroupFilter(), GroupAdminFilter(), Command('update_title', prefix="#/"))
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('update_title', prefix="#/!"))
 async def updateTitle(message: types.Message):
     sourceMessage = message.reply_to_message
     if not sourceMessage:
@@ -40,7 +40,7 @@ async def updateTitle(message: types.Message):
     title = sourceMessage.text
     await bot.set_chat_title(message.chat.id, title)
 
-@dp.message(GroupFilter(), GroupAdminFilter(), Command('set_description', prefix='#/'))
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('set_description', prefix='#/!'))
 async def updateDescription(message: types.Message):
     sourceMessage = message.reply_to_message
     if not sourceMessage:

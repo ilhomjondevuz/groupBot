@@ -85,3 +85,18 @@ async def readOnlyHandler(
         f"{time} daqiqaga yozish huquqidan mahrum etildi!\n"
         f"Sabab: {description}"
     )
+
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('unro', prefix='!#/'))
+async def UnReadOnlyHandler(
+    message: types.Message,
+):
+    reply = message.reply_to_message
+    if not reply:
+        await message.reply(f"Xabarga reply qilinmadi!")
+        return
+    member = reply.from_user
+    if not member:
+        await message.reply(f"Foydalanuvchi olinmadi!")
+        return
+    await message.chat.restrict(member.id, permissions=ChatPermissions(can_send_messages=True))
+    await message.answer(f"{member.mention_html()} foydalanuvchi tiklandi!!")
