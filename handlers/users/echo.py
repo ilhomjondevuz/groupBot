@@ -1,11 +1,11 @@
 from aiogram import types
 from aiogram.fsm.state import State
 
-from filters.private_message import PrivateMessageFilter
+from filters.privateFilter import PrivateFilter
 from loader import dp
 
 
 # Echo bot
-@dp.message(PrivateMessageFilter(), State())
+@dp.message(PrivateFilter(), State())
 async def bot_echo(message: types.Message):
     await message.answer(message.text)

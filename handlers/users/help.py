@@ -1,11 +1,11 @@
 from aiogram import types
 from aiogram.filters import Command
 
-from filters.private_message import PrivateMessageFilter
+from filters.privateFilter import PrivateFilter
 from loader import dp
 
 
-@dp.message(PrivateMessageFilter(),Command('help'))
+@dp.message(PrivateFilter(),Command('help'))
 async def bot_help(message: types.Message):
     text = ("Buyruqlar: ",
             "/start - Botni ishga tushirish",
