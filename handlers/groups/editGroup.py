@@ -30,3 +30,12 @@ async def setPhoto(message: types.Message):
     await message.chat.set_photo(photo=inputFile)
 
     await message.answer("Guruh rasmi yangilandi!")
+
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('set_title', prefix="#/"))
+async def setTitle(message: types.Message):
+    sourceMessage = message.reply_to_message
+    if not sourceMessage:
+        await message.reply(f"Guruh nomiga reply qiling")
+        return
+    title = sourceMessage.text
+    await bot.set_chat_title(message.chat.id, title)
