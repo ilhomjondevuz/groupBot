@@ -1,8 +1,8 @@
+import asyncio
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from aiogram import types
-from aiogram.enums import ChatType
 from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
 from aiogram.filters import Command, CommandObject
 from aiogram.types import ChatPermissions
@@ -100,3 +100,19 @@ async def UnReadOnlyHandler(
         return
     await message.chat.restrict(member.id, permissions=ChatPermissions(can_send_messages=True))
     await message.answer(f"{member.mention_html()} foydalanuvchi tiklandi!!")
+
+@dp.message(GroupFilter(), GroupAdminFilter(), Command('ban', prefix='!#/'))
+async def banUserHandler(message: types.Message):
+    reply = message.reply_to_message
+    if not reply:
+        await message.reply(f"Xabar reply qilinmadi!")
+        return
+    member = reply.from_user
+    if not member:
+        await message.reply(f"Foydalanuvchi olinmadi!")
+        return
+    await message.chat.ban(user_id=member.id)
+    await message.answer(f"{member.mention_html()} foydalanuvchi haydaldi!")
+    sourceMessage = await message.answer("Xabar 5 sekond'da o'chadi!")
+    await asyncio.sleep(5)
+    await sourceMessage.delete()

@@ -8,7 +8,7 @@ from loader import dp, bot
 @dp.message(GroupFilter() and F.new_chat_member)
 async def newMemberJoin(message: Message):
     members = ", ".join([member.mention_html() for member in message.new_chat_members])
-    await message.answer(f"Joined {members}", parse_mode="html")
+    await message.answer(f"Foydalanuvchi guruhga xush kelibsiz! {members}", parse_mode="html")
 
 @dp.message(GroupFilter() and F.left_chat_member)
 async def leftChatMemberHandler(message: Message):
